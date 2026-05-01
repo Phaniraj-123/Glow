@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glow — Skincare Store</title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <h1 class="logo" onclick="showPage('home')">
+            <i class="fa-solid fa-spa"></i> Glow
+        </h1>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search skincare products..."
+                onkeyup="handleSearch(event)" />
+            <button onclick="handleSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <!-- Hamburger -->
+        <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+
+        <!-- Nav Links -->
+        <ul id="nav-menu">
+            <li onclick="navClick('home')"><i class="fa-solid fa-house"></i> Home</li>
+            <li onclick="navClick('products')"><i class="fa-solid fa-bag-shopping"></i> Shop</li>
+            <li class="cart-link" onclick="navClick('cart')">
+                <span class="cart-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+                <span class="cart-label">Cart</span>
+                <span id="cart-count" class="cart-badge">0</span>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+        <!-- HERO -->
+        <div class="hero">
+            <div class="hero-text">
+                <span class="hero-tag">✨ New Collection 2025</span>
+                <h1>Glow Naturally.<br /><span class="gradient-text">Radiate Confidence.</span></h1>
+                <p>Premium skincare crafted with science & nature. Discover the routine your skin will love.</p>
+                <div class="hero-buttons">
+                    <button onclick="showPage('products')">Shop Now →</button>
+                    <button class="btn-outline" onclick="showPage('products')">Explore</button>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <h3>10K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div>
+                        <h3>50+</h3>
+                        <p>Products</p>
+                    </div>
+                    <div>
+                        <h3>4.9★</h3>
+                        <p>Avg Rating</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card1"><i class="fa-solid fa-leaf"></i></div>
+                <div class="floating-card card2"><i class="fa-solid fa-droplet"></i></div>
+                <div class="floating-card card3"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div class="floating-card card4"><i class="fa-solid fa-spa"></i></div>
+                <div class="hero-circle"></div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="categories">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="showPage('products')">
+                    <div class="cat-icon"><i class="fa-solid fa-soap"></i></div>
+                    <h3>Cleansers</h3>
+                    <p>Fresh & clean skin</p>
+                </div>
+                <div class="category-card" onclick="showPage('products')">
+                    <div class="cat-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h3>Moisturizers</h3>
+                    <p>24h hydration</p>
+                </div>
+                <div class="category-card" onclick="showPage('products')">
+                    <div class="cat-icon"><i class="fa-solid fa-flask"></i></div>
+                    <h3>Serums</h3>
+                    <p>Glow boosters</p>
+                </div>
+                <div class="category-card" onclick="showPage('products')">
+                    <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
+                    <h3>Sunscreens</h3>
+                    <p>Daily protection</p>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="features">
+            <div>
+                <h3><i class="fa-solid fa-leaf"></i> 100% Natural</h3>
+                <p>Clean ingredients, no toxins.</p>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-truck-fast"></i> Free Shipping</h3>
+                <p>On all orders above $50.</p>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-heart"></i> Loved by 10k+</h3>
+                <p>Trusted across the globe.</p>
+            </div>
+            <div>
+                <h3><i class="fa-solid fa-rotate-left"></i> Easy Returns</h3>
+                <p>30-day money-back guarantee.</p>
+            </div>
+        </div>
+        <!-- TESTIMONIALS -->
+        <div class="testimonials">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"My skin has never looked better. The Vitamin C serum is pure magic!"</p>
+                    <h4>— Aisha K.</h4>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Gentle, effective, and smells amazing. I'm a customer for life."</p>
+                    <h4>— Rohan S.</h4>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p>"Finally a brand that actually delivers results. Highly recommend!"</p>
+                    <h4>— Priya M.</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter">
+            <h2>Join the Glow Club <i class="fa-solid fa-wand-magic-sparkles"></i></h2>
+            <p>Get 15% off your first order + skincare tips delivered weekly.</p>
+            <form onsubmit="event.preventDefault(); alert('Subscribed! 💖'); this.reset();">
+                <input type="email" placeholder="Enter your email" required />
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div>
+                    <h3><i class="fa-solid fa-spa"></i> Glow</h3>
+                    <p>Premium skincare crafted with love & science.</p>
+                </div>
+                <div>
+                    <h4>Shop</h4>
+                    <p onclick="showPage('products')">All Products</p>
+                    <p onclick="showPage('products')">Best Sellers</p>
+                    <p onclick="showPage('products')">New Arrivals</p>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <p>Contact Us</p>
+                    <p>FAQ</p>
+                    <p>Shipping & Returns</p>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <div class="socials">
+                        <span><i class="fa-brands fa-facebook"></i></span>
+                        <span><i class="fa-brands fa-instagram"></i></span>
+                        <span><i class="fa-brands fa-twitter"></i></span>
+                        <span><i class="fa-brands fa-youtube"></i></span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Glow. All rights reserved.</p>
+                <p class="made-with">Made with ❤️ by <a href="https://phanirajbnportfolio.vercel.app" target="_blank" style="text-decoration: none; border: 1px solid #ccc; padding: 5px;">phaniraj</a></p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section id="products" class="page">
+        <h2 class="section-title">Our Cosmetics Collection</h2>
+
+        <!-- Category Filter -->
+        <div class="category-filter" id="category-filter"></div>
+
+        <!-- Result Count -->
+        <p class="result-count" id="result-count"></p>
+
+        <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <!-- PRODUCT PREVIEW PAGE -->
+    <section id="preview" class="page">
+        <div id="preview-content"></div>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cart" class="page">
+        <h2 class="section-title">Your Cart</h2>
+        <div id="cart-items"></div>
+        <div id="cart-summary"></div>
+    </section>
+
+    <!-- CHECKOUT PAGE -->
+    <section id="checkout" class="page">
+        <h2 class="section-title">Checkout</h2>
+        <form id="checkout-form" onsubmit="processPayment(event)">
+            <h3><i class="fa-solid fa-location-dot"></i> Delivery Address</h3>
+            <input type="text" placeholder="Full Name" required />
+            <input type="text" placeholder="Phone Number" required />
+            <input type="text" placeholder="Street Address" required />
+            <input type="text" placeholder="City" required />
+            <input type="text" placeholder="Postal Code" required />
+            <button type="button" class="btn-secondary" onclick="detectLocation()">
+                <i class="fa-solid fa-map-pin"></i> Use My Current Location
+            </button>
+            <p id="location-status"></p>
+
+            <h3><i class="fa-solid fa-credit-card"></i> Payment Method</h3>
+            <label><input type="radio" name="pay" value="card" checked /> Credit/Debit Card</label>
+            <label><input type="radio" name="pay" value="upi" /> UPI</label>
+            <label><input type="radio" name="pay" value="cod" /> Cash on Delivery</label>
+
+            <div id="card-details">
+                <input type="text" placeholder="Card Number" maxlength="19" />
+                <input type="text" placeholder="MM/YY" maxlength="5" />
+                <input type="text" placeholder="CVV" maxlength="3" />
+            </div>
+
+            <h3>Order Total: $<span id="checkout-total">0</span></h3>
+            <button type="submit" class="btn-primary">Place Order</button>
+        </form>
+    </section>
+
+    <!-- SUCCESS PAGE -->
+    <section id="success" class="page">
+        <div class="success-box">
+            <h1><i class="fa-solid fa-circle-check"></i> Order Placed!</h1>
+            <p>Thank you for shopping with Glow.</p>
+            <p>Your order will arrive in 3-5 business days.</p>
+            <button onclick="showPage('home')">Back to Home</button>
+        </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="ecom.js"></script>
+</body>
+
+</html>
